@@ -54,7 +54,7 @@ env:
 
 jobs:
   ios-kept:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
       key: ${{ steps.key.outputs.key }}
@@ -137,7 +137,7 @@ jobs:
     if: >-
       !cancelled() && needs.ios-kept.result == 'success'
       && (needs.ios.result == 'success' || needs.ios.result == 'skipped')
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     outputs:
       signed: ${{ steps.key.outputs.signed }}
