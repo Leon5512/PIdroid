@@ -19,7 +19,7 @@
 
 ---
 
-iDroid runs an unmodified iOS system on Android — up to the Home Screen and apps — natively
+PiDroid runs an unmodified iOS system on Android — up to the Home Screen and apps — natively
 on your phone's arm64 CPU, inside an ordinary app, without root or flashing. There is no CPU
 emulation and no hypervisor: a small program, `ikernel`, stands in for Apple's XNU kernel.
 
