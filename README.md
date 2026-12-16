@@ -2,26 +2,24 @@
   <img src="assets/PIdroid-logo.svg" alt="PIdroid" width="96" height="96">
 </p>
 
-<h1 align="center">PPIdroid</h1>
+<h1 align="center">PIdroid</h1>
 
 <p align="center">
-  Run unmodified iOS natively on Android, inside an ordinary app.<br>
+  Run unmodified iOS natively on Android, inside an ordinary app — with Mesa PanVK support for Mali GPUs.<br>
   No flashing. No root. No CPU emulation.
 </p>
 
 <p align="center">
-  <a href="https://PIdroid.run/">Website</a> ·
-  <a href="https://github.com/tiann/PIdroid/releases/latest">Download APK</a> ·
+  <a href="https://github.com">Download APK</a> ·
   <a href="https://youtube.com/shorts/Af5EwiU-crM">Demo Video</a> ·
   <a href="KNOWN-ISSUES.md">Known Issues</a> ·
-  <a href="https://github.com/tiann/PIdroid/discussions">Discussions</a>
+  <a href="https://github.com">Issues</a> ·
+  <a href="https://github.com">Upstream (tiann/iDroid)</a>
 </p>
 
 ---
 
-PPIdroid runs an unmodified iOS system on Android — up to the Home Screen and apps — natively
-on your phone's arm64 CPU, inside an ordinary app, without root or flashing. There is no CPU
-emulation and no hypervisor: a small program, `ikernel`, stands in for Apple's XNU kernel.
+**PIdroid** is a fork of [tiann/iDroid](https://github.com) focused on integrating the open-source **Mesa PanVK** Vulkan driver for ARM Mali GPUs. It runs an unmodified iOS system on Android — up to the Home Screen and apps — natively on your phone's arm64 CPU, inside an ordinary app, without root or flashing. There is no CPU emulation and no hypervisor: a small program, `ikernel`, stands in for Apple's XNU kernel.
 
 > **Work in progress.** Expect rough edges and missing features. PIdroid contains no Apple
 > software: the app downloads the firmware directly from Apple's servers onto your device.
@@ -35,8 +33,7 @@ emulation and no hypervisor: a small program, `ikernel`, stands in for Apple's X
 </p>
 
 <p align="center">
-  <a href="https://youtube.com/shorts/Af5EwiU-crM">Watch on YouTube Shorts: iOS 27.2 running on Android in an ordinary app</a>
-  · Interactive preview at <a href="https://PIdroid.run/">PIdroid.run</a>
+  <a href="https://youtube.com/shorts/Af5EwiU-crM">Watch upstream demo on YouTube Shorts: iOS 27.2 running on Android in an ordinary app</a>
 </p>
 
 ## What it can do
@@ -46,8 +43,9 @@ emulation and no hypervisor: a small program, `ikernel`, stands in for Apple's X
   shuts it down cleanly.
 - **Native speed.** iOS code runs directly on your phone's CPU with no instruction
   translation. After initial setup, iOS boots to the Home Screen in under a minute.
-- **Hardware-accelerated graphics (up to 120 FPS).** On supported GPUs, Metal runs on your
-  phone's GPU via Vulkan at up to your screen's refresh rate; otherwise iOS falls back to
+- **Hardware-accelerated graphics with PanVK (up to 120 FPS).** Metal runs on your
+  phone's GPU via Vulkan (`reims-vgpu` + `metal2vulkan`), including **Mesa PanVK** support
+  for Mali GPUs where proprietary vendor Vulkan drivers fall short; otherwise iOS falls back to
   CPU rendering.
 - **Full-screen touch, gestures, keys, and sound.** Displays edge-to-edge around camera
   cutouts, supports iOS edge swipes (Home, Control Center) and Android volume keys, and
@@ -69,9 +67,9 @@ Android phones and iPhones share the arm64 architecture, so PIdroid replaces onl
   answered by `ikernel` (BSD calls, Mach IPC, IOKit, and more).
 - **Real processes.** Each iOS process runs as a Linux process inside the app's sandbox,
   sharing kernel state through shared memory.
-- **Metal on your GPU.** On supported GPUs, Metal is translated to Vulkan through
-  [reims-vgpu](https://github.com/steelbrain/reims-vgpu) and `metal2vulkan`, with CPU
-  rendering as fallback.
+- **Metal on your GPU (PanVK + Vulkan).** Metal is translated to Vulkan through
+  [reims-vgpu](https://github.com/steelbrain/reims-vgpu) and `metal2vulkan`, using either
+  the system Vulkan driver or **Mesa PanVK** on supported Mali GPUs, with CPU rendering as fallback.
 - **Hardware described, not emulated.** The display, touch, volume keys, speaker, and motion
   sensors (accelerometer, gyroscope, magnetometer, with device motion and which way up the
   phone is held, so the screen turns with it) are exposed directly to iOS as its own devices.
@@ -90,15 +88,15 @@ The in-app setup guide checks your device automatically. See
 | **Kernel** | Linux 4.19+ without pointer authentication. With it, Linux 5.13+ or a kernel with PAC key control backported (e.g. Android 5.10 GKI). |
 | **Memory** | 6 GB RAM for iOS, 8 GB recommended. Support for 4 GB is experimental. Enable memory expansion if available. |
 | **Free storage** | 50 GB free (less when using a local IPSW file) |
-| **GPU** | Optional. Vulkan hardware rendering needs Android 11 or later and a supported GPU. Otherwise iOS draws on the CPU. |
+| **GPU** | Optional. Vulkan hardware rendering needs Android 11 or later and a supported GPU (or a compatible Mali GPU via PanVK). Otherwise iOS draws on the CPU. |
 | **Firmware** | iOS 27.2.1 for iPhone 14, downloaded from Apple's servers during setup (Apple's software, under Apple's license; complying with that license is up to you) |
 
 ## Getting started
 
 1. Download the latest `PIdroid-*.apk` from
-   [Releases](https://github.com/tiann/PIdroid/releases/latest), install it, and open it.
-   Untested builds of the latest code, made at every change, are the
-   [beta](https://github.com/tiann/PIdroid/releases/tag/beta) pre-release; turn on
+   [Releases](https://github.com), install it, and open it.
+   Untested builds of the latest code, made at every change, are available in
+   [pre-releases](https://github.com) (if enabled in CI); turn on
    **Settings → Beta builds** to be offered them in the app.
 2. Follow the first-run setup guide:
    - **Check device:** checks processor, kernel, memory, storage, and GPU.
@@ -122,12 +120,12 @@ docker run --rm -it \
   --platform linux/arm64 \
   --security-opt seccomp=unconfined \
   -p 127.0.0.1:8080:8080 \
-  -v PIdroid-data:/data \
-  ghcr.io/tiann/PIdroid:latest
+  -v pidroid-data:/data \
+  ghcr.io/leon5512/pidroid:latest
 ```
 
 The image contains no Apple firmware: on first start, it downloads the required iOS
-firmware (~11 GB) from Apple's servers into the `PIdroid-data` volume and prepares the
+firmware (~11 GB) from Apple's servers into the `pidroid-data` volume and prepares the
 rootfs; subsequent runs reuse that volume. Once booted, open http://127.0.0.1:8080 for the
 interactive web viewer. See [Dockerfile](Dockerfile) and
 [docker-compose.yml](docker-compose.yml) to build locally or mount optional guest
@@ -138,7 +136,7 @@ components.
 Read [KNOWN-ISSUES.md](KNOWN-ISSUES.md) before opening an issue. To share logs for a bug
 report, long-press PIdroid's icon → **Settings** → **Share logs** right after the problem
 (before reopening the app, as each boot overwrites the log) and attach the ZIP to a
-[bug report](https://github.com/tiann/PIdroid/issues/new/choose).
+[bug report](https://github.com).
 
 ## Documentation
 
@@ -149,14 +147,15 @@ Want to build PIdroid from source, inspect how it works, or contribute?
 | [docs/building.md](docs/building.md) | Building from source, deploying from a computer, and host-side firmware setup |
 | [docs/development.md](docs/development.md) | Running tests, `ikernel` options, remote panel/audio tools, and debugging |
 | [docs/architecture.md](docs/architecture.md) | System internals, Android app details, host links, and repository layout |
-| [gpu/README.md](gpu/README.md) | Hardware rendering, GPU build, tests, and frame-rate benchmarks |
+| [gpu/README.md](gpu/README.md) | Hardware rendering, GPU/PanVK build, tests, and frame-rate benchmarks |
 | [docs/gpu/README.md](docs/gpu/README.md) | GPU engineering notes and driver workarounds |
 | [KNOWN-ISSUES.md](KNOWN-ISSUES.md) | Known issues, device requirements, and GPU support status |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Licensing rules, DCO sign-off, and clean-room policy |
 
 ## Legal
 
-PIdroid is an independent project, not affiliated with or endorsed by Apple or Google.
+PIdroid is an independent fork of [tiann/iDroid](https://github.com), not
+affiliated with or endorsed by Apple, Google, or the upstream authors.
 iOS and iPhone are trademarks of Apple Inc.; Android is a trademark of Google LLC.
 
 This repository contains no firmware and no code of Apple's. `kernel/gen/` holds names of
@@ -171,28 +170,25 @@ The apple is the project's own drawing.
 
 ## License
 
-Copyright (C) 2026 the PIdroid authors (each commit's author, in the git history).
+Copyright (C) 2026 the iDroid & PIdroid authors (each commit's author, in the git history).
 
 PIdroid is free software: you can redistribute it and/or modify it under the terms of the
 GNU General Public License as published by the Free Software Foundation, either version 3
 of the License, or (at your option) any later version ([LICENSE](LICENSE)). It is
 distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
 implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Each source file
-names its license on its first line (`SPDX-License-Identifier`).
-
+Используйте код с осторожностью.
+names its license on its first line (SPDX-License-Identifier).
 As section 7(e) of the GPL allows, the license grants no rights under trademark law to the
-name "PIdroid" or to the project's picture: a changed version takes a name and an icon of its
-own ([TRADEMARKS.md](TRADEMARKS.md)).
-
+upstream name "iDroid" or to the upstream project's picture: this modified version uses the name
+PIdroid (see TRADEMARKS.md).
 Other people's work in the repository and in the app stays under its own license:
-
-- `gpu/patches/` holds changes to `reims-vgpu` and `metal2vulkan`, which are their authors'
-  under the GNU GPL (version 2 or later) or LGPL (version 3 or later); the patches, and
-  `gpu/bundle/compat/` that the bundle's build uses, carry those licenses
-  (`GPL-2.0-or-later OR LGPL-3.0-or-later`). The app carries the two built from their
-  sources at the commits `gpu/sources.lock` pins, with these patches.
-- `tools/fwprep/aea/` is blacktop's, under the MIT license
-  ([its LICENSE](tools/fwprep/aea/LICENSE)).
-
+• gpu/patches/ holds changes to reims-vgpu and metal2vulkan, which are their authors'
+under the GNU GPL (version 2 or later) or LGPL (version 3 or later); the patches, and
+gpu/bundle/compat/ that the bundle's build uses, carry those licenses
+(GPL-2.0-or-later OR LGPL-3.0-or-later). The app carries the two built from their
+sources at the commits gpu/sources.lock pins, with these patches.
+• tools/fwprep/aea/ is blacktop's, under the MIT license
+(its LICENSE).
 Contributions are under the license of the files they change, signed off under the
-Developer Certificate of Origin: [CONTRIBUTING.md](CONTRIBUTING.md).
+Developer Certificate of Origin: CONTRIBUTING.md.
