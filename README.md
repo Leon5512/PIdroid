@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/idroid-logo.svg" alt="iDroid" width="96" height="96">
+  <img src="assets/PIdroid-logo.svg" alt="PIdroid" width="96" height="96">
 </p>
 
-<h1 align="center">PiDroid</h1>
+<h1 align="center">PPIdroid</h1>
 
 <p align="center">
   Run unmodified iOS natively on Android, inside an ordinary app.<br>
@@ -10,20 +10,20 @@
 </p>
 
 <p align="center">
-  <a href="https://idroid.run/">Website</a> ·
-  <a href="https://github.com/tiann/iDroid/releases/latest">Download APK</a> ·
+  <a href="https://PIdroid.run/">Website</a> ·
+  <a href="https://github.com/tiann/PIdroid/releases/latest">Download APK</a> ·
   <a href="https://youtube.com/shorts/Af5EwiU-crM">Demo Video</a> ·
   <a href="KNOWN-ISSUES.md">Known Issues</a> ·
-  <a href="https://github.com/tiann/iDroid/discussions">Discussions</a>
+  <a href="https://github.com/tiann/PIdroid/discussions">Discussions</a>
 </p>
 
 ---
 
-PiDroid runs an unmodified iOS system on Android — up to the Home Screen and apps — natively
+PPIdroid runs an unmodified iOS system on Android — up to the Home Screen and apps — natively
 on your phone's arm64 CPU, inside an ordinary app, without root or flashing. There is no CPU
 emulation and no hypervisor: a small program, `ikernel`, stands in for Apple's XNU kernel.
 
-> **Work in progress.** Expect rough edges and missing features. iDroid contains no Apple
+> **Work in progress.** Expect rough edges and missing features. PIdroid contains no Apple
 > software: the app downloads the firmware directly from Apple's servers onto your device.
 
 ## Demo
@@ -36,7 +36,7 @@ emulation and no hypervisor: a small program, `ikernel`, stands in for Apple's X
 
 <p align="center">
   <a href="https://youtube.com/shorts/Af5EwiU-crM">Watch on YouTube Shorts: iOS 27.2 running on Android in an ordinary app</a>
-  · Interactive preview at <a href="https://idroid.run/">idroid.run</a>
+  · Interactive preview at <a href="https://PIdroid.run/">PIdroid.run</a>
 </p>
 
 ## What it can do
@@ -54,16 +54,16 @@ emulation and no hypervisor: a small program, `ikernel`, stands in for Apple's X
   plays iOS audio through your speaker.
 - **Internet access.** iOS apps share your Android device's outbound network connection,
   while internal listening services stay confined to loopback.
-- **Install `.ipa` apps.** Share an `.ipa` file to iDroid or open it with *"Install in
+- **Install `.ipa` apps.** Share an `.ipa` file to PIdroid or open it with *"Install in
   iOS"* to install unencrypted builds onto the Home Screen. (App Store downloads are
   encrypted and will not run.) The same installer accepts IPA-format `.tipa` files.
-  For downloads inside iOS, install **iDroid Assistant** in Android settings
-  within iDroid, then share a file from Files to iDroid and confirm in iOS.
+  For downloads inside iOS, install **PIdroid Assistant** in Android settings
+  within PIdroid, then share a file from Files to PIdroid and confirm in iOS.
   This does not provide TrollStore privileges.
 
 ## How it works
 
-Android phones and iPhones share the arm64 architecture, so iDroid replaces only the kernel:
+Android phones and iPhones share the arm64 architecture, so PIdroid replaces only the kernel:
 
 - **`ikernel` plays XNU.** Every system call iOS makes is intercepted via `seccomp` and
   answered by `ikernel` (BSD calls, Mach IPC, IOKit, and more).
@@ -95,10 +95,10 @@ The in-app setup guide checks your device automatically. See
 
 ## Getting started
 
-1. Download the latest `iDroid-*.apk` from
-   [Releases](https://github.com/tiann/iDroid/releases/latest), install it, and open it.
+1. Download the latest `PIdroid-*.apk` from
+   [Releases](https://github.com/tiann/PIdroid/releases/latest), install it, and open it.
    Untested builds of the latest code, made at every change, are the
-   [beta](https://github.com/tiann/iDroid/releases/tag/beta) pre-release; turn on
+   [beta](https://github.com/tiann/PIdroid/releases/tag/beta) pre-release; turn on
    **Settings → Beta builds** to be offered them in the app.
 2. Follow the first-run setup guide:
    - **Check device:** checks processor, kernel, memory, storage, and GPU.
@@ -113,7 +113,7 @@ The in-app setup guide checks your device automatically. See
 
 ### Running in Docker
 
-You can also run iDroid on an `arm64` Linux host (Linux 5.13+) or an Apple Silicon Mac
+You can also run PIdroid on an `arm64` Linux host (Linux 5.13+) or an Apple Silicon Mac
 (via OrbStack, Docker Desktop, or Colima) with at least 8 GB of RAM available to Docker
 (on macOS, allocate at least 8 GB to the Docker VM) and ~40 GB free disk:
 
@@ -122,12 +122,12 @@ docker run --rm -it \
   --platform linux/arm64 \
   --security-opt seccomp=unconfined \
   -p 127.0.0.1:8080:8080 \
-  -v idroid-data:/data \
-  ghcr.io/tiann/idroid:latest
+  -v PIdroid-data:/data \
+  ghcr.io/tiann/PIdroid:latest
 ```
 
 The image contains no Apple firmware: on first start, it downloads the required iOS
-firmware (~11 GB) from Apple's servers into the `idroid-data` volume and prepares the
+firmware (~11 GB) from Apple's servers into the `PIdroid-data` volume and prepares the
 rootfs; subsequent runs reuse that volume. Once booted, open http://127.0.0.1:8080 for the
 interactive web viewer. See [Dockerfile](Dockerfile) and
 [docker-compose.yml](docker-compose.yml) to build locally or mount optional guest
@@ -136,13 +136,13 @@ components.
 ### Troubleshooting & bug reports
 
 Read [KNOWN-ISSUES.md](KNOWN-ISSUES.md) before opening an issue. To share logs for a bug
-report, long-press iDroid's icon → **Settings** → **Share logs** right after the problem
+report, long-press PIdroid's icon → **Settings** → **Share logs** right after the problem
 (before reopening the app, as each boot overwrites the log) and attach the ZIP to a
-[bug report](https://github.com/tiann/iDroid/issues/new/choose).
+[bug report](https://github.com/tiann/PIdroid/issues/new/choose).
 
 ## Documentation
 
-Want to build iDroid from source, inspect how it works, or contribute?
+Want to build PIdroid from source, inspect how it works, or contribute?
 
 | Document | Contents |
 | --- | --- |
@@ -156,7 +156,7 @@ Want to build iDroid from source, inspect how it works, or contribute?
 
 ## Legal
 
-iDroid is an independent project, not affiliated with or endorsed by Apple or Google.
+PIdroid is an independent project, not affiliated with or endorsed by Apple or Google.
 iOS and iPhone are trademarks of Apple Inc.; Android is a trademark of Google LLC.
 
 This repository contains no firmware and no code of Apple's. `kernel/gen/` holds names of
@@ -171,9 +171,9 @@ The apple is the project's own drawing.
 
 ## License
 
-Copyright (C) 2026 the iDroid authors (each commit's author, in the git history).
+Copyright (C) 2026 the PIdroid authors (each commit's author, in the git history).
 
-iDroid is free software: you can redistribute it and/or modify it under the terms of the
+PIdroid is free software: you can redistribute it and/or modify it under the terms of the
 GNU General Public License as published by the Free Software Foundation, either version 3
 of the License, or (at your option) any later version ([LICENSE](LICENSE)). It is
 distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
@@ -181,7 +181,7 @@ implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Each so
 names its license on its first line (`SPDX-License-Identifier`).
 
 As section 7(e) of the GPL allows, the license grants no rights under trademark law to the
-name "iDroid" or to the project's picture: a changed version takes a name and an icon of its
+name "PIdroid" or to the project's picture: a changed version takes a name and an icon of its
 own ([TRADEMARKS.md](TRADEMARKS.md)).
 
 Other people's work in the repository and in the app stays under its own license:
