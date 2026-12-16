@@ -2,7 +2,7 @@
   <img src="assets/idroid-logo.svg" alt="iDroid" width="96" height="96">
 </p>
 
-<h1 align="center">iDroid</h1>
+<h1 align="center">PiDroid</h1>
 
 <p align="center">
   Run unmodified iOS natively on Android, inside an ordinary app.<br>
